@@ -82,7 +82,7 @@ revoke it at <https://myaccount.google.com/permissions>.
 ## Scripts
 
 ```bash
-npm run build      # tsup (cjs+esm) + tsc (.d.ts)
-npm run typecheck  # tsc --noEmit
-npm run test       # vitest
+pnpm build      # tsup (cjs+esm) + tsc (.d.ts)
+pnpm typecheck  # tsc --noEmit
+pnpm test       # vitest
 ```
