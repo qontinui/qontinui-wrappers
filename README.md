@@ -26,40 +26,40 @@ for features the public API does not cover (e.g. `step-through-iterations`,
 
 ## Developing locally
 
-This repo uses **npm workspaces**, not pnpm. The `pnpm-workspace.yaml` file is
-intentionally preserved as a layout-only document; do **not** run `pnpm`
-commands here — every `file:` dep spec (see individual package.json files) is
-resolved by npm's algorithm, and pnpm will re-link them differently.
+This repo is a **pnpm workspace** (`"packageManager": "pnpm@10.33.2"` in
+`package.json`; members listed in `pnpm-workspace.yaml`) run through Turborepo.
 
 ```bash
 # From repo root:
-npm install --legacy-peer-deps
-npm run build      # turbo run build
-npm run typecheck  # turbo run typecheck
-npm run test       # turbo run test
+pnpm install
+pnpm build      # turbo run build
+pnpm typecheck  # turbo run typecheck
+pnpm test       # turbo run test
 ```
 
-`--legacy-peer-deps` is required because the reference wrappers declare
-`@qontinui/ui-bridge` and `@qontinui/ui-bridge-wrapper` as peers and pull them
-in via `file:../../../ui-bridge/packages/*`. npm 7+ otherwise objects to the
-resulting duplicate peer graph.
+The reference wrappers declare `@qontinui/ui-bridge` and
+`@qontinui/ui-bridge-wrapper` as peers and install published versions of both
+from the npm registry as dev dependencies (pinned in `pnpm-lock.yaml`). Packages
+inside this repo depend on each other through `workspace:*`, which pnpm links
+locally. Nothing is linked from a sibling ui-bridge checkout, so you do not need
+one to build or test here.
 
 ### Working on a single package
 
 ```bash
 cd packages/wrapper-gmail
-npm run build
-npm test
+pnpm build
+pnpm test
 ```
 
 Turborepo handles inter-package build ordering when you invoke from the root.
-Direct `cd` + `npm` works fine for single-package iteration.
+Direct `cd` + `pnpm` works fine for single-package iteration.
 
 ### Clean rebuild
 
 ```bash
-npm run clean
-npm run build
+pnpm clean
+pnpm build
 ```
 
 ## Contributing

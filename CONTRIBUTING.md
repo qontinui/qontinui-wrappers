@@ -33,7 +33,7 @@ This repository follows these conventions:
 - Edit existing files in preference to creating new ones; keep changes scoped to the task.
 - No comments unless the *why* is non-obvious. Don't narrate what well-named code already says.
 - No backwards-compatibility shims unless explicitly requested.
-- This is a pnpm workspace (`packageManager: pnpm@10.33.2` in `package.json`, `pnpm-lock.yaml`) run through Turborepo. From the root, run `pnpm install`, then `pnpm typecheck` (`tsc --noEmit` in `_testing-harness`, `wrapper-gmail` and `wrapper-v0`) and `pnpm test` (Vitest, in `wrapper-gmail` and `wrapper-v0`). No formatter or linter is configured: there is no Prettier or ESLint config, and the wrappers' `lint` scripts only print `(no lint configured)`, so match the style of the surrounding code. The README's Developing locally section and the header comment in `pnpm-workspace.yaml` still say to use npm, not pnpm; both predate the move to pnpm, so use the pnpm commands above.
+- This is a pnpm workspace (`packageManager: pnpm@10.33.2` in `package.json`, `pnpm-lock.yaml`) run through Turborepo. From the root, run `pnpm install`, then `pnpm typecheck` (`tsc --noEmit` in `_testing-harness`, `wrapper-gmail` and `wrapper-v0`) and `pnpm test` (Vitest, in `wrapper-gmail` and `wrapper-v0`). No formatter or linter is configured: there is no Prettier or ESLint config, and the wrappers' `lint` scripts only print `(no lint configured)`, so match the style of the surrounding code.
 - This repository has no CI workflow and no pre-commit configuration, so no type-check or test runs on a pull request automatically: run `pnpm typecheck` and `pnpm test` yourself before opening one.
 
 ## Submitting a change
