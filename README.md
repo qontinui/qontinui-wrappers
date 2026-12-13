@@ -98,9 +98,10 @@ wrappers are always welcome — open a PR.
 
 ```
 qontinui-wrappers/
-├── package.json               # workspaces: ["packages/*"], npm-only
+├── package.json               # packageManager: pnpm; turbo scripts
 ├── turbo.json
-├── pnpm-workspace.yaml        # layout doc only — do not invoke pnpm
+├── pnpm-workspace.yaml        # pnpm workspace members
+├── pnpm-lock.yaml
 ├── packages/
 │   ├── _testing-harness/      # MockTransport, createMockContext
 │   ├── _tsconfig/             # shared tsconfigs
