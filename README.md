@@ -91,8 +91,7 @@ Add to `qontinui-wrappers` only if the wrapper:
   flow, a non-trivial composition).
 - Has a maintenance commitment from the core team.
 
-Bug fixes, documentation improvements, and new tests for the existing two
-wrappers are always welcome — open a PR.
+Outside pull requests are not accepted at present; see [CONTRIBUTING.md](CONTRIBUTING.md) for the terms that would apply if outside contributions open.
 
 ## Repository layout
 
